@@ -4,7 +4,7 @@ const ZOOM_AWAL_MAKSIMAL = 17;
 const KOORDINAT_AWAL = [-7.8014, 110.3931];
 const ZOOM_AWAL = 15;
 const LEBAR_PANEL_MIN = 320;
-const LEBAR_PANEL_MAX = 760;
+const LEBAR_PANEL_MAX = 780;
 const TOLERANSI_KLIK_JALAN_PX = 8;
 const STORAGE_KEY_MASUKAN = "webgis_mujamuju_masukan_v1";
 
@@ -87,19 +87,10 @@ paneGaris.style.zIndex = 420;
 const paneTitik = map.createPane("paneTitik");
 paneTitik.style.zIndex = 460;
 
+// Hanya OSM dan Esri sesuai permintaan
 const osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
     attribution: "&copy; OpenStreetMap"
-});
-
-const googleMaps = L.tileLayer("https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}", {
-    maxZoom: 20,
-    attribution: "&copy; Google Maps"
-});
-
-const googleSatellite = L.tileLayer("https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}", {
-    maxZoom: 20,
-    attribution: "&copy; Google Satellite"
 });
 
 const esriSatelit = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
@@ -107,38 +98,40 @@ const esriSatelit = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/ser
     attribution: "Tiles &copy; Esri"
 });
 
-googleMaps.addTo(map);
+osm.addTo(map);
 
-// Layer Groups sesuai struktur folder data/
-const layerBatasKampung = L.layerGroup().addTo(map);
-const layerBatasRW      = L.layerGroup().addTo(map);
-const layerJalan        = L.layerGroup().addTo(map);
-const layerSah          = L.layerGroup().addTo(map);
-const layerFasum        = L.layerGroup().addTo(map);
-const layerBudaya       = L.layerGroup().addTo(map);
-const layerBankSampah   = L.layerGroup().addTo(map);
-const layerGapoktan     = L.layerGroup().addTo(map);
-const layerPaud         = L.layerGroup().addTo(map);
-const layerCctv         = L.layerGroup().addTo(map);
+// Layer Groups sesuai data input
+const layerJalan          = L.layerGroup().addTo(map);
+const layerSah            = L.layerGroup().addTo(map);
+const layerSpah           = L.layerGroup().addTo(map);
+const layerFasum          = L.layerGroup().addTo(map);
+const layerCctv           = L.layerGroup().addTo(map);
+const layerPju            = L.layerGroup().addTo(map);
+const layerKelBudaya      = L.layerGroup().addTo(map);
+const layerBankSampah     = L.layerGroup().addTo(map);
+const layerGapoktan       = L.layerGroup().addTo(map);
+const layerPaud           = L.layerGroup().addTo(map);
+const layerBatasRW        = L.layerGroup().addTo(map);
+const layerBatasKampung   = L.layerGroup().addTo(map);
 
 L.control.layers(
     {
-        "Google Maps": googleMaps,
-        "Google Satellite": googleSatellite,
         "OpenStreetMap": osm,
         "Esri Satelit": esriSatelit
     },
     {
         "Jaringan Jalan": layerJalan,
         "Saluran Air Hujan (SAH)": layerSah,
-        "Batas Kampung": layerBatasKampung,
-        "Batas RW": layerBatasRW,
+        "SPAH": layerSpah,
         "Fasilitas Umum": layerFasum,
-        "Situs Budaya": layerBudaya,
+        "CCTV": layerCctv,
+        "PJU": layerPju,
+        "Kelompok Budaya": layerKelBudaya,
         "Bank Sampah": layerBankSampah,
         "Gapoktan": layerGapoktan,
         "PAUD & Posyandu": layerPaud,
-        "CCTV": layerCctv
+        "Batas RW": layerBatasRW,
+        "Batas Kampung": layerBatasKampung
     }
 ).addTo(map);
 
@@ -259,7 +252,7 @@ map.on("movestart", () => {
     if (mapContainerEl) mapContainerEl.style.cursor = "";
     semuaDataJalan.forEach((item) => {
         if (item.layer && item.layer !== layerTerpilih) {
-            const cocok = dataTersaring.includes(item);
+            const cocok = dataJalanTersaring.includes(item);
             setStyleNormal(item.layer, cocok, getWarnaDasarItem(item));
         }
     });
@@ -310,6 +303,7 @@ resetViewControl.onAdd = function () {
 };
 resetViewControl.addTo(map);
 
+// Legenda Dinamis Sesuai Layer Aktif & Kategori (Infrastruktur / Kelompok Masyarakat)
 let petaWarnaTematik = new Map();
 let atributTematikAktif = null;
 
@@ -326,51 +320,95 @@ function renderLegendaPeta() {
     const div = document.getElementById("legenda-peta");
     if (!div) return;
 
-    let itemTematikHTML = "";
-    if (atributTematikAktif && petaWarnaTematik.size > 0) {
-        const entri = Array.from(petaWarnaTematik.entries())
-            .map(
-                ([nilai, warna]) =>
-                    `<div class="legenda-item">` +
-                        `<span class="simbol-tematik" style="background-color:${escapeHTML(warna)};" aria-hidden="true"></span>` +
-                        `<span>${escapeHTML(labelNilai(atributTematikAktif, nilai))}</span>` +
-                    `</div>`
-            )
-            .join("");
-
-        itemTematikHTML =
-            `<div class="legenda-subjudul">Tematik ${escapeHTML(NAMA_ATRIBUT[atributTematikAktif])}</div>` +
-            entri;
+    const infraItems = [];
+    if (map.hasLayer(layerJalan)) {
+        if (atributTematikAktif && petaWarnaTematik.size > 0) {
+            petaWarnaTematik.forEach((warna, nilai) => {
+                infraItems.push(
+                    `<div class="legenda-item"><span class="simbol-tematik" style="background:${escapeHTML(warna)}"></span><span>Jalan: ${escapeHTML(labelNilai(atributTematikAktif, nilai))}</span></div>`
+                );
+            });
+        } else {
+            infraItems.push(
+                `<div class="legenda-item"><span class="simbol-garis-jalan"></span><span>Jaringan Jalan</span></div>`
+            );
+        }
+    }
+    if (map.hasLayer(layerSah)) {
+        infraItems.push(
+            `<div class="legenda-item"><span class="simbol-garis-sah"></span><span>Saluran Air Hujan (SAH)</span></div>`
+        );
+    }
+    if (map.hasLayer(layerSpah)) {
+        infraItems.push(
+            `<div class="legenda-item"><span class="simbol-titik" style="background:#0284c7"></span><span>SPAH</span></div>`
+        );
+    }
+    if (map.hasLayer(layerFasum)) {
+        infraItems.push(
+            `<div class="legenda-item"><span class="simbol-titik" style="background:#ef4444"></span><span>Fasilitas Umum</span></div>`
+        );
+    }
+    if (map.hasLayer(layerCctv)) {
+        infraItems.push(
+            `<div class="legenda-item"><span class="simbol-titik" style="background:#111827"></span><span>CCTV</span></div>`
+        );
+    }
+    if (map.hasLayer(layerPju)) {
+        infraItems.push(
+            `<div class="legenda-item"><span class="simbol-titik" style="background:#facc15"></span><span>PJU</span></div>`
+        );
+    }
+    if (map.hasLayer(layerBatasRW)) {
+        infraItems.push(
+            `<div class="legenda-item"><span class="simbol-area-rw"></span><span>Batas RW</span></div>`
+        );
+    }
+    if (map.hasLayer(layerBatasKampung)) {
+        infraItems.push(
+            `<div class="legenda-item"><span class="simbol-area-kampung"></span><span>Batas Kampung</span></div>`
+        );
     }
 
-    div.innerHTML = `
-        <h3>Legenda</h3>
-        ${itemTematikHTML ? "" : `<div class="legenda-item">
-            <span class="simbol-garis-jalan" aria-hidden="true"></span>
-            <span>Jaringan Jalan</span>
-        </div>`}
-        <div class="legenda-item">
-            <span class="simbol-garis-sah" aria-hidden="true"></span>
-            <span>Saluran Air Hujan (SAH)</span>
-        </div>
-        <div class="legenda-item">
-            <span class="simbol-area-kampung" aria-hidden="true"></span>
-            <span>Batas Kampung</span>
-        </div>
-        <div class="legenda-item">
-            <span class="simbol-area-rw" aria-hidden="true"></span>
-            <span>Batas RW</span>
-        </div>
-        <div class="legenda-item"><span class="simbol-titik" style="background:#ef4444"></span><span>Fasilitas Umum</span></div>
-        <div class="legenda-item"><span class="simbol-titik" style="background:#9333ea"></span><span>Situs Budaya</span></div>
-        <div class="legenda-item"><span class="simbol-titik" style="background:#15803d"></span><span>Bank Sampah</span></div>
-        <div class="legenda-item"><span class="simbol-titik" style="background:#b45309"></span><span>Gapoktan</span></div>
-        <div class="legenda-item"><span class="simbol-titik" style="background:#ec4899"></span><span>PAUD &amp; Posyandu</span></div>
-        <div class="legenda-item"><span class="simbol-titik" style="background:#111827"></span><span>CCTV</span></div>
-        ${itemTematikHTML}
-    `;
+    const kelompokItems = [];
+    if (map.hasLayer(layerKelBudaya)) {
+        kelompokItems.push(
+            `<div class="legenda-item"><span class="simbol-titik" style="background:#9333ea"></span><span>Kelompok Budaya</span></div>`
+        );
+    }
+    if (map.hasLayer(layerBankSampah)) {
+        kelompokItems.push(
+            `<div class="legenda-item"><span class="simbol-titik" style="background:#15803d"></span><span>Bank Sampah</span></div>`
+        );
+    }
+    if (map.hasLayer(layerGapoktan)) {
+        kelompokItems.push(
+            `<div class="legenda-item"><span class="simbol-titik" style="background:#b45309"></span><span>Gapoktan</span></div>`
+        );
+    }
+    if (map.hasLayer(layerPaud)) {
+        kelompokItems.push(
+            `<div class="legenda-item"><span class="simbol-titik" style="background:#ec4899"></span><span>PAUD &amp; Posyandu</span></div>`
+        );
+    }
+
+    let html = `<h3>Legenda Layer Aktif</h3>`;
+    if (infraItems.length > 0) {
+        html += `<div class="legenda-kelompok">Infrastruktur</div>${infraItems.join("")}`;
+    }
+    if (kelompokItems.length > 0) {
+        html += `<div class="legenda-kelompok">Kelompok Masyarakat</div>${kelompokItems.join("")}`;
+    }
+    if (infraItems.length === 0 && kelompokItems.length === 0) {
+        html += `<div class="text-muted small">Tidak ada layer yang aktif.</div>`;
+    }
+
+    div.innerHTML = html;
 }
 renderLegendaPeta();
+
+map.on("overlayadd", renderLegendaPeta);
+map.on("overlayremove", renderLegendaPeta);
 
 // Panel Samping & Resizer
 const workspaceEl = document.querySelector(".workspace");
@@ -473,10 +511,11 @@ if (panelResizerEl && sidePanelEl && workspaceEl) {
     });
 }
 
-// Elemen Tabel & Filter Jalan (Tanpa Paginasi)
+// Elemen Tabel Terpadu, Pencarian Global & Filter Jalan (Tanpa Paginasi)
 const tabelBody = document.getElementById("tabel-jalan-body");
 const statusData = document.getElementById("status-data");
 const infoTabel = document.getElementById("info-tabel");
+const selectKategoriData = document.getElementById("filter-kategori-data");
 const inputCariJalan = document.getElementById("cari-jalan");
 const tombolResetCari = document.getElementById("reset-cari-jalan");
 const selectJnsJln = document.getElementById("filter-jns-jln");
@@ -487,7 +526,9 @@ const selectKondisi = document.getElementById("filter-kondisi");
 const selectWarnai = document.getElementById("warnai-berdasarkan");
 
 let semuaDataJalan = [];
-let dataTersaring = [];
+let dataJalanTersaring = [];
+let semuaDataUmum = [];
+let dataGabunganTersaring = [];
 let kunciFiturAktif = null;
 let layerTerpilih = null;
 let timerFilter = null;
@@ -609,20 +650,26 @@ function sinkronkanStyleLayerDenganFilter(setCocok) {
 function pilihLayerJalan(layer) {
     if (layerTerpilih && layerTerpilih !== layer) {
         const itemSebelumnya = semuaDataJalan.find((d) => d.layer === layerTerpilih);
-        const cocokSebelumnya = itemSebelumnya ? dataTersaring.includes(itemSebelumnya) : true;
-        const warnaSebelumnya = itemSebelumnya ? getWarnaDasarItem(itemSebelumnya) : WARNA_JALAN;
-        setStyleNormal(layerTerpilih, cocokSebelumnya, warnaSebelumnya);
+        if (itemSebelumnya) {
+            const cocokSebelumnya = dataJalanTersaring.includes(itemSebelumnya);
+            const warnaSebelumnya = getWarnaDasarItem(itemSebelumnya);
+            setStyleNormal(layerTerpilih, cocokSebelumnya, warnaSebelumnya);
+        }
     }
     layerTerpilih = layer || null;
-    if (layerTerpilih) setStyleHighlight(layerTerpilih);
+    if (layerTerpilih && layerTerpilih.setStyle) {
+        setStyleHighlight(layerTerpilih);
+    }
 }
 
 function lepaskanPilihanJalan() {
     if (layerTerpilih) {
         const itemSebelumnya = semuaDataJalan.find((d) => d.layer === layerTerpilih);
-        const cocokSebelumnya = itemSebelumnya ? dataTersaring.includes(itemSebelumnya) : true;
-        const warnaSebelumnya = itemSebelumnya ? getWarnaDasarItem(itemSebelumnya) : WARNA_JALAN;
-        setStyleNormal(layerTerpilih, cocokSebelumnya, warnaSebelumnya);
+        if (itemSebelumnya) {
+            const cocokSebelumnya = dataJalanTersaring.includes(itemSebelumnya);
+            const warnaSebelumnya = getWarnaDasarItem(itemSebelumnya);
+            setStyleNormal(layerTerpilih, cocokSebelumnya, warnaSebelumnya);
+        }
         layerTerpilih = null;
     }
     kunciFiturAktif = null;
@@ -672,7 +719,7 @@ function cariRuasJalanTerdekat(latlng, maksJarakPx = TOLERANSI_KLIK_JALAN_PX) {
     let terbaik = null;
     let jarakTerbaik = maksJarakPx;
 
-    dataTersaring.forEach((item) => {
+    dataJalanTersaring.forEach((item) => {
         if (!item.layer) return;
         if (typeof item.layer.eachLayer === "function") {
             item.layer.eachLayer((subLayer) => {
@@ -697,7 +744,7 @@ function pilihDanBukaPopupJalan(itemData, latlng) {
     if (!itemData || !itemData.layer) return;
     pilihLayerJalan(itemData.layer);
     kunciFiturAktif = itemData.rowKey;
-    renderTabelJalan();
+    renderTabelGabungan();
 
     const lokasiPopup = latlng || (itemData.layer.getBounds && itemData.layer.getBounds().isValid()
         ? itemData.layer.getBounds().getCenter()
@@ -736,23 +783,26 @@ function fokusKeLayer(layer) {
         } else if (layer.getLatLng) {
             map.setView(layer.getLatLng(), Math.max(map.getZoom(), 18));
         }
-        layer.openPopup();
+        if (layer.openPopup) {
+            layer.openPopup();
+        }
     }, 120);
 }
 
-function renderTabelJalan() {
+function renderTabelGabungan() {
     if (!tabelBody) return;
 
-    const totalCocok = dataTersaring.length;
+    const totalCocok = dataGabunganTersaring.length;
+    const totalSemua = semuaDataJalan.length + semuaDataUmum.length;
     tabelBody.innerHTML = "";
 
     if (totalCocok === 0) {
         const trKosong = document.createElement("tr");
-        trKosong.innerHTML = `<td colspan="8">Tidak ada ruas yang cocok. Ubah kata kunci atau filter.</td>`;
+        trKosong.innerHTML = `<td colspan="4">Tidak ada data yang cocok. Ubah kata kunci, kategori, atau filter.</td>`;
         tabelBody.appendChild(trKosong);
     } else {
         const fragment = document.createDocumentFragment();
-        dataTersaring.forEach((item) => {
+        dataGabunganTersaring.forEach((item) => {
             const tr = document.createElement("tr");
             tr.style.cursor = "pointer";
             tr.dataset.rowKey = item.rowKey;
@@ -760,14 +810,10 @@ function renderTabelJalan() {
 
             const adaFoto = Boolean(normalisasiUrlFoto(item.foto));
             tr.innerHTML = `
-                <td>${escapeHTML(item.id)}</td>
-                <td>${escapeHTML(item.namaJln)}</td>
-                <td>${escapeHTML(labelNilai("JNS_JLN", item.jnsJln))}</td>
-                <td>${escapeHTML(item.panjangM)}</td>
-                <td>${escapeHTML(labelNilai("PERKERASAN", item.perkerasan))}</td>
-                <td>${escapeHTML(labelNilai("KONDISI", item.kondisi))}</td>
-                <td>${escapeHTML(item.tahunPerbaikan)}</td>
-                <td>${adaFoto ? "Ada" : "-"}</td>
+                <td class="col-nowrap"><span class="badge-kat">${escapeHTML(item.kategori)}</span></td>
+                <td class="col-nowrap"><strong>${escapeHTML(item.nama)}</strong></td>
+                <td class="col-ket">${escapeHTML(item.keterangan)}</td>
+                <td class="col-nowrap">${adaFoto ? "Ada" : "-"}</td>
             `;
             fragment.appendChild(tr);
         });
@@ -775,22 +821,26 @@ function renderTabelJalan() {
     }
 
     if (totalCocok === 0) {
-        setInfoTabel("Tidak ada ruas yang cocok.", "peringatan");
+        setInfoTabel("Tidak ada data yang cocok.", "peringatan");
     } else {
-        const keterangan = totalCocok !== semuaDataJalan.length ? ` (difilter dari ${semuaDataJalan.length})` : "";
-        setInfoTabel(`Menampilkan seluruh ${totalCocok} ruas jalan${keterangan}.`);
+        const ketFilter = totalCocok !== totalSemua ? ` (dari ${totalSemua} total data)` : "";
+        setInfoTabel(`Menampilkan seluruh ${totalCocok} data${ketFilter}.`);
     }
 }
 
 function terapkanFilter(kataKunci) {
     const q = String(kataKunci ?? inputCariJalan?.value ?? "").trim().toLowerCase();
+    const katDipilih = selectKategoriData?.value || "";
     const valJns = selectJnsJln?.value || "";
     const valKapasitas = selectKapasitas?.value || "";
     const valArah = selectArah?.value || "";
     const valPerkerasan = selectPerkerasan?.value || "";
     const valKondisi = selectKondisi?.value || "";
 
-    dataTersaring = semuaDataJalan.filter((item) => {
+    const adaFilterJalanKhusus = Boolean(valJns || valKapasitas || valArah || valPerkerasan || valKondisi);
+
+    dataJalanTersaring = semuaDataJalan.filter((item) => {
+        if (katDipilih && katDipilih !== "Jalan") return false;
         if (valJns && item.jnsJln !== valJns) return false;
         if (valKapasitas && item.kapasitas !== valKapasitas) return false;
         if (valArah && item.arah !== valArah) return false;
@@ -800,11 +850,27 @@ function terapkanFilter(kataKunci) {
         return true;
     });
 
-    sinkronkanStyleLayerDenganFilter(new Set(dataTersaring));
-    renderTabelJalan();
+    const umumTersaring = semuaDataUmum.filter((item) => {
+        if (adaFilterJalanKhusus) return false;
+        if (katDipilih && item.kategori !== katDipilih) return false;
+        if (q && !item.teksCari.includes(q)) return false;
+        return true;
+    });
+
+    dataGabunganTersaring = [...dataJalanTersaring, ...umumTersaring];
+
+    sinkronkanStyleLayerDenganFilter(new Set(dataJalanTersaring));
+    renderTabelGabungan();
 }
 
-[selectJnsJln, selectKapasitas, selectArah, selectPerkerasan, selectKondisi, selectWarnai].forEach((sel) => {
+function perbaruiStatusRingkas() {
+    setStatus(
+        `${semuaDataJalan.length} ruas jalan &bull; ${semuaDataUmum.length} titik/area layer lain &bull; Muja Muju`,
+        "sukses"
+    );
+}
+
+[selectKategoriData, selectJnsJln, selectKapasitas, selectArah, selectPerkerasan, selectKondisi, selectWarnai].forEach((sel) => {
     sel?.addEventListener("change", () => terapkanFilter());
 });
 
@@ -828,7 +894,7 @@ tabelBody?.addEventListener("click", (event) => {
         tr.classList.toggle("aktif-baris", tr.dataset.rowKey === kunciDipilih);
     });
 
-    const itemCocok = semuaDataJalan.find((d) => d.rowKey === kunciDipilih);
+    const itemCocok = dataGabunganTersaring.find((d) => d.rowKey === kunciDipilih);
     if (itemCocok) fokusKeLayer(itemCocok.layer);
 });
 
@@ -841,6 +907,7 @@ inputCariJalan?.addEventListener("input", (event) => {
 tombolResetCari?.addEventListener("click", () => {
     clearTimeout(timerFilter);
     if (inputCariJalan) inputCariJalan.value = "";
+    if (selectKategoriData) selectKategoriData.value = "";
     if (selectJnsJln) selectJnsJln.value = "";
     if (selectKapasitas) selectKapasitas.value = "";
     if (selectArah) selectArah.value = "";
@@ -852,7 +919,7 @@ tombolResetCari?.addEventListener("click", () => {
     inputCariJalan?.focus();
 });
 
-// Pemuat Layer Umum (Batas, SAH, Fasilitas Titik)
+// Pemuat Layer Umum (SAH, SPAH, Fasum, CCTV, PJU, Kelompok Budaya, Bank Sampah, Gapoktan, PAUD & Posyandu, Batas RW & Kampung)
 function muatLayerUmum(url, config) {
     const {
         targetLayer,
@@ -871,6 +938,7 @@ function muatLayerUmum(url, config) {
         })
         .then((geojsonData) => {
             targetLayer.clearLayers();
+            let urutUmum = 0;
 
             const layer = L.geoJSON(geojsonData, {
                 pane,
@@ -890,14 +958,20 @@ function muatLayerUmum(url, config) {
                         color: "#0f172a",
                         weight: 1.5,
                         opacity: 1,
-                        fillOpacity: 0.9
+                        fillOpacity: 0.92
                     });
                 },
                 onEachFeature: (feature, featLayer) => {
+                    urutUmum += 1;
                     const props = feature.properties || {};
                     const judul = ambilPropertiPertama(
                         props,
-                        ["Nama", "nama", "NAMA", "NAMA_JLN", "NAMOBJ", "REMARK", "rw", "RW"],
+                        ["Nama", "nama", "NAMA", "NAMOBJ", "REMARK", "rw", "RW", "KAMPUNG", "kampung", "ID", "id"],
+                        `${categoryLabel} #${urutUmum}`
+                    );
+                    const ketSingkat = ambilPropertiPertama(
+                        props,
+                        ["KETERANGAN", "keterangan", "KET", "ket", "RW", "rw", "ALAMAT", "alamat", "KONDISI", "kondisi", "JENIS", "jenis"],
                         categoryLabel
                     );
                     const fotoUrl = ambilPropertiPertama(
@@ -923,6 +997,21 @@ function muatLayerUmum(url, config) {
                             featLayer.setStyle(styleAwal);
                         });
                     }
+
+                    const semuaNilaiTeks = Object.values(props)
+                        .map((v) => bersihkanNilai(v, ""))
+                        .filter(Boolean)
+                        .join(" ");
+
+                    semuaDataUmum.push({
+                        rowKey: `umum::${categoryLabel}::${urutUmum}`,
+                        kategori: categoryLabel,
+                        nama: judul,
+                        keterangan: ketSingkat,
+                        foto: fotoUrl,
+                        layer: featLayer,
+                        teksCari: `${categoryLabel} ${judul} ${ketSingkat} ${semuaNilaiTeks}`.toLowerCase()
+                    });
                 }
             });
 
@@ -931,9 +1020,12 @@ function muatLayerUmum(url, config) {
             if (sesuaikanBoundsJikaKosong && !boundsJalanTerakhir && layer.getBounds && layer.getBounds().isValid()) {
                 map.fitBounds(layer.getBounds(), { padding: [20, 20], maxZoom: ZOOM_AWAL_MAKSIMAL });
             }
+
+            perbaruiStatusRingkas();
+            terapkanFilter(inputCariJalan ? inputCariJalan.value : "");
         })
         .catch((err) => {
-            console.error(`Gagal memuat ${url}:`, err);
+            console.warn(`Layer ${url} belum dimuat:`, err.message);
         });
 }
 
@@ -964,7 +1056,7 @@ function muatJalanGeoJSON(url) {
                     const props = feature.properties || {};
 
                     const idNilai = ambilPropertiPertama(props, ["ID", "id", "OBJECTID", "fid"], String(nomorUrut));
-                    const rowKey = `${nomorUrut}::${idNilai}`;
+                    const rowKey = `jalan::${nomorUrut}::${idNilai}`;
                     const namaJln = ambilPropertiPertama(props, ["NAMA_JLN", "nama_jln", "Nama", "nama", "name"]);
                     const jnsJln = ambilPropertiPertama(props, ["JNS_JLN", "jns_jln", "jenis_jalan"]);
                     const panjangM = ambilPropertiPertama(props, ["PANJANG_M", "panjang_m", "panjang"]);
@@ -999,8 +1091,17 @@ function muatJalanGeoJSON(url) {
 
                     layer.bindPopup(ringkasanHtml, { maxWidth: 320 });
 
+                    const ketJalan = [
+                        labelNilai("PERKERASAN", perkerasan),
+                        panjangM !== "-" ? `${panjangM} m` : "",
+                        kondisi !== "-" ? `Kondisi: ${labelNilai("KONDISI", kondisi)}` : ""
+                    ].filter(Boolean).join(" • ") || "-";
+
                     const itemData = {
                         rowKey,
+                        kategori: "Jalan",
+                        nama: namaJln,
+                        keterangan: ketJalan,
                         id: idNilai,
                         namaJln,
                         jnsJln,
@@ -1013,8 +1114,8 @@ function muatJalanGeoJSON(url) {
                         foto: fotoUrl,
                         layer,
                         teksCari: [
-                            idNilai, namaJln, jnsJln, panjangM, kapasitas,
-                            perkerasan, arah, kondisi, tahunPerbaikan,
+                            "jalan", idNilai, namaJln, jnsJln, panjangM, kapasitas,
+                            perkerasan, arah, kondisi, tahunPerbaikan, ketJalan,
                             labelNilai("JNS_JLN", jnsJln),
                             labelNilai("PERKERASAN", perkerasan),
                             labelNilai("ARAH", arah),
@@ -1025,7 +1126,7 @@ function muatJalanGeoJSON(url) {
                     layer.on("mouseover", () => setStyleHighlight(layer));
                     layer.on("mouseout", () => {
                         if (layer !== layerTerpilih) {
-                            const cocok = dataTersaring.includes(itemData);
+                            const cocok = dataJalanTersaring.includes(itemData);
                             setStyleNormal(layer, cocok, getWarnaDasarItem(itemData));
                         }
                     });
@@ -1044,7 +1145,7 @@ function muatJalanGeoJSON(url) {
                 });
             }
 
-            setStatus(`${semuaDataJalan.length} ruas jalan · Kelurahan Muja Muju`, "sukses");
+            perbaruiStatusRingkas();
             terapkanFilter(inputCariJalan ? inputCariJalan.value : "");
         })
         .catch((err) => {
@@ -1054,46 +1155,21 @@ function muatJalanGeoJSON(url) {
         });
 }
 
-map.on("overlayadd", (event) => {
-    if (event.layer === layerJalan) {
-        sinkronkanStyleLayerDenganFilter(new Set(dataTersaring));
-    }
-});
-
 // Eksekusi Pemuatan Seluruh GeoJSON di Folder data/
 muatJalanGeoJSON("data/jalan.geojson");
 
 muatLayerUmum("data/sah.geojson", {
     targetLayer: layerSah,
-    categoryLabel: "Saluran Air Hujan (SAH)",
+    categoryLabel: "SAH",
     pane: "paneGaris",
     styleFn: () => ({ color: "#06b6d4", weight: 3, opacity: 0.92 })
 });
 
-muatLayerUmum("data/batas_kampung.geojson", {
-    targetLayer: layerBatasKampung,
-    categoryLabel: "Batas Kampung",
-    pane: "paneBatas",
-    sesuaikanBoundsJikaKosong: true,
-    styleFn: () => ({
-        color: "#16a34a",
-        weight: 2.5,
-        dashArray: "6 4",
-        fillColor: "#22c55e",
-        fillOpacity: 0.05
-    })
-});
-
-muatLayerUmum("data/batas_rw.geojson", {
-    targetLayer: layerBatasRW,
-    categoryLabel: "Batas RW",
-    pane: "paneBatas",
-    styleFn: () => ({
-        color: "#2563eb",
-        weight: 2,
-        fillColor: "#3b82f6",
-        fillOpacity: 0.05
-    })
+muatLayerUmum("data/spah.geojson", {
+    targetLayer: layerSpah,
+    categoryLabel: "SPAH",
+    isPoint: true,
+    pointColor: "#0284c7"
 });
 
 muatLayerUmum("data/fasum.geojson", {
@@ -1103,9 +1179,23 @@ muatLayerUmum("data/fasum.geojson", {
     pointColor: "#ef4444"
 });
 
-muatLayerUmum("data/budaya.geojson", {
-    targetLayer: layerBudaya,
-    categoryLabel: "Situs Budaya",
+muatLayerUmum("data/cctv.geojson", {
+    targetLayer: layerCctv,
+    categoryLabel: "CCTV",
+    isPoint: true,
+    pointColor: "#111827"
+});
+
+muatLayerUmum("data/pju.geojson", {
+    targetLayer: layerPju,
+    categoryLabel: "PJU",
+    isPoint: true,
+    pointColor: "#facc15"
+});
+
+muatLayerUmum("data/kelompok_budaya.geojson", {
+    targetLayer: layerKelBudaya,
+    categoryLabel: "Kelompok Budaya",
     isPoint: true,
     pointColor: "#9333ea"
 });
@@ -1131,11 +1221,30 @@ muatLayerUmum("data/paud_posyandu.geojson", {
     pointColor: "#ec4899"
 });
 
-muatLayerUmum("data/cctv.geojson", {
-    targetLayer: layerCctv,
-    categoryLabel: "CCTV",
-    isPoint: true,
-    pointColor: "#111827"
+muatLayerUmum("data/batas_rw.geojson", {
+    targetLayer: layerBatasRW,
+    categoryLabel: "Batas RW",
+    pane: "paneBatas",
+    styleFn: () => ({
+        color: "#2563eb",
+        weight: 2,
+        fillColor: "#3b82f6",
+        fillOpacity: 0.05
+    })
+});
+
+muatLayerUmum("data/batas_kampung.geojson", {
+    targetLayer: layerBatasKampung,
+    categoryLabel: "Batas Kampung",
+    pane: "paneBatas",
+    sesuaikanBoundsJikaKosong: true,
+    styleFn: () => ({
+        color: "#16a34a",
+        weight: 2.5,
+        dashArray: "6 4",
+        fillColor: "#22c55e",
+        fillOpacity: 0.05
+    })
 });
 
 // Fitur Timbal Balik: Kontak, Masukan & Usulan Data
@@ -1171,11 +1280,11 @@ function perbaruiInfoMasukan() {
     if (jumlahMasukanEl) {
         jumlahMasukanEl.textContent = String(daftar.length);
     }
-    const subjek = encodeURIComponent(`[WebGIS Muja Muju] ${kontakTopik?.value || "Masukan Warga"}`);
+    const subjek = encodeURIComponent(`[Tuwanggana Muja Muju] ${kontakTopik?.value || "Masukan Warga"}`);
     const isi = encodeURIComponent(
         `Nama: ${kontakNama?.value || "-"}\n` +
         `Email: ${kontakEmail?.value || "-"}\n` +
-        `Topik: ${kontakTopik?.value || "-"}\n` +
+        `Bidang/Topik: ${kontakTopik?.value || "-"}\n` +
         `Lokasi: ${kontakLokasi?.value || "-"}\n\n` +
         `Pesan:\n${kontakPesan?.value || "-"}`
     );
@@ -1219,7 +1328,7 @@ formKontak?.addEventListener("submit", (e) => {
 
     perbaruiInfoMasukan();
     if (kontakFeedback) {
-        kontakFeedback.textContent = "Terima kasih! Masukan/usulan data Anda sudah tercatat di perangkat ini. Anda juga bisa mengunduh rekap JSON atau mengirimnya via email.";
+        kontakFeedback.textContent = "Terima kasih! Masukan/usulan data Anda sudah tercatat di perangkat ini.";
         kontakFeedback.classList.remove("d-none");
     }
     formKontak.classList.remove("was-validated");
@@ -1232,7 +1341,7 @@ unduhMasukanBtn?.addEventListener("click", () => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "masukan-webgis-mujamuju.json";
+    a.download = "masukan-tuwanggana-mujamuju.json";
     a.click();
     URL.revokeObjectURL(url);
 });

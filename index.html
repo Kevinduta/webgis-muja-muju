@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WebGIS Kelurahan Muja Muju</title>
+    <title>Sistem Informasi Terintegrasi Kelurahan Muja Muju</title>
 
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
@@ -22,26 +22,26 @@
     <header class="site-header">
         <div class="header-inner">
             <div class="brand-group">
-                <div class="logo-pair" aria-label="Logo Kelurahan Muja Muju dan LPMK Muja Muju">
-                    <div class="logo-slot" title="Logo Kelurahan Muja Muju">
+                <div class="logo-pair" aria-label="Logo Kelurahan Muja Muju dan Tuwanggana Muja Muju">
+                    <div class="logo-slot" title="Kelurahan Muja Muju">
                         <img src="img/logo-kelurahan.png"
                              alt="Logo Kelurahan Muja Muju"
                              class="brand-logo"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <span class="logo-fallback" style="display:none;">KEL</span>
                     </div>
-                    <div class="logo-slot" title="Logo LPMK Muja Muju">
+                    <div class="logo-slot" title="Tuwanggana Kelurahan Muja Muju">
                         <img src="img/logo-lpmk.png"
-                             alt="Logo LPMK Muja Muju"
+                             alt="Logo Tuwanggana Muja Muju"
                              class="brand-logo"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <span class="logo-fallback" style="display:none;">LPMK</span>
+                        <span class="logo-fallback" style="display:none;">TWM</span>
                     </div>
                 </div>
                 <div class="brand">
-                    <span class="eyebrow">Sistem Informasi Geografis &bull; Kelurahan Muja Muju</span>
-                    <h1>WebGIS Kelurahan Muja Muju</h1>
-                    <p class="subtitle">Jaringan jalan, SAH, batas wilayah, dan fasilitas kawasan kelurahan</p>
+                    <span class="eyebrow">Tuwanggana Kelurahan Muja Muju</span>
+                    <h1>Sistem Informasi Terintegrasi Kelurahan Muja Muju</h1>
+                    <p class="subtitle">Pembangunan &bull; Sosial &amp; Budaya &bull; Pemberdayaan</p>
                 </div>
             </div>
 
@@ -76,11 +76,11 @@
     </header>
 
     <div class="workspace">
-        <aside id="panel-atribut" class="side-panel" aria-label="Panel pencarian dan tabel atribut ruas jalan">
+        <aside id="panel-atribut" class="side-panel" aria-label="Panel pencarian dan data terintegrasi">
             <div class="side-panel-header">
                 <div>
-                    <h2>Daftar &amp; Atribut Ruas Jalan</h2>
-                    <p class="panel-hint">Ketik nama jalan atau pilih filter, lalu klik baris untuk melihat di peta.</p>
+                    <h2>Daftar &amp; Atribut Data Wilayah</h2>
+                    <p class="panel-hint">Ketik nama jalan, fasilitas, kelompok warga, atau pilih kategori lalu klik baris untuk melihat di peta.</p>
                 </div>
                 <button type="button"
                         id="tutup-panel-btn"
@@ -89,17 +89,41 @@
                         title="Sembunyikan panel">&times;</button>
             </div>
 
+            <div class="kategori-bar">
+                <label for="filter-kategori-data" class="filter-label">Jenis Data / Layer</label>
+                <select id="filter-kategori-data" class="filter-select filter-select-lg">
+                    <option value="">Semua Data Terintegrasi</option>
+                    <optgroup label="Infrastruktur &amp; Wilayah">
+                        <option value="Jalan">Jaringan Jalan</option>
+                        <option value="SAH">Saluran Air Hujan (SAH)</option>
+                        <option value="SPAH">SPAH</option>
+                        <option value="Fasilitas Umum">Fasilitas Umum</option>
+                        <option value="CCTV">CCTV</option>
+                        <option value="PJU">PJU</option>
+                        <option value="Batas RW">Batas RW</option>
+                        <option value="Batas Kampung">Batas Kampung</option>
+                    </optgroup>
+                    <optgroup label="Kelompok Masyarakat">
+                        <option value="Kelompok Budaya">Kelompok Budaya</option>
+                        <option value="Bank Sampah">Bank Sampah</option>
+                        <option value="Gapoktan">Gapoktan</option>
+                        <option value="PAUD & Posyandu">PAUD &amp; Posyandu</option>
+                    </optgroup>
+                </select>
+            </div>
+
             <div class="map-toolbar">
-                <label for="cari-jalan" class="sr-only">Cari ruas jalan</label>
+                <label for="cari-jalan" class="sr-only">Cari data di peta dan tabel</label>
                 <input type="search"
                        id="cari-jalan"
                        class="map-search-input"
-                       placeholder="Cari nama jalan, kondisi, tahun, atau jenis…"
+                       placeholder="Cari nama jalan, SAH, PJU, CCTV, kelompok warga, RW…"
                        autocomplete="off">
                 <button type="button" id="reset-cari-jalan" class="map-search-reset">Reset</button>
             </div>
 
-            <details class="panel-filter" open>
+            <!-- Defaultnya ditutup (tanpa atribut open) -->
+            <details class="panel-filter">
                 <summary>Filter &amp; Pewarnaan Peta Jalan <span id="filter-aktif-badge" class="filter-badge" hidden>Aktif</span></summary>
                 <div class="filter-grid">
                     <div class="filter-field">
@@ -167,23 +191,19 @@
                         </select>
                     </div>
                 </div>
-                <button type="button" id="reset-filter-atribut" class="popover-reset-btn">Reset semua filter</button>
+                <button type="button" id="reset-filter-atribut" class="popover-reset-btn">Reset filter jalan</button>
             </details>
 
-            <p id="status-data" class="meta-dataset info">Memuat data jalan…</p>
+            <p id="status-data" class="meta-dataset info">Memuat data wilayah…</p>
             <p id="info-tabel" class="meta-ringkas">Menyiapkan tabel...</p>
 
             <div class="table-responsive">
                 <table>
                     <thead>
                         <tr>
-                            <th scope="col">ID</th>
-                            <th scope="col">Nama Jalan</th>
-                            <th scope="col">Jenis Jalan</th>
-                            <th scope="col">Panjang (m)</th>
-                            <th scope="col">Perkerasan</th>
-                            <th scope="col">Kondisi</th>
-                            <th scope="col">Thn Perbaikan</th>
+                            <th scope="col">Kategori</th>
+                            <th scope="col">Nama / ID</th>
+                            <th scope="col">Keterangan</th>
                             <th scope="col">Foto</th>
                         </tr>
                     </thead>
@@ -192,12 +212,7 @@
             </div>
 
             <footer class="panel-footer">
-                <p>Kelurahan Muja Muju &amp; LPMK Muja Muju &bull; Kota Yogyakarta</p>
-                <div class="footer-links">
-                    <a href="https://mujamujukel.jogjakota.go.id/" target="_blank" rel="noopener noreferrer">mujamujukel.jogjakota.go.id</a>
-                    <span>&bull;</span>
-                    <a href="https://www.instagram.com/kelurahan_mujamuju/" target="_blank" rel="noopener noreferrer">@kelurahan_mujamuju</a>
-                </div>
+                <p>&copy; 2026 &ndash; Kelurahan Muja Muju &amp; LPMK Muja Muju &bull; Kota Yogyakarta</p>
             </footer>
         </aside>
 
@@ -208,7 +223,7 @@
              aria-label="Ubah lebar panel atribut"
              title="Tarik untuk mengubah lebar panel"></div>
 
-        <main id="map-stage" class="map-stage" aria-label="Peta WebGIS Kelurahan Muja Muju">
+        <main id="map-stage" class="map-stage" aria-label="Peta Kelurahan Muja Muju">
             <div id="map"></div>
 
             <div class="map-floating-controls">
@@ -216,9 +231,9 @@
                         id="floating-open-panel-btn"
                         class="floating-pill-btn floating-open-panel"
                         aria-controls="panel-atribut"
-                        title="Buka panel atribut dan tabel">
+                        title="Buka panel data dan tabel">
                     <span>&#9776;</span>
-                    <span>Panel Atribut</span>
+                    <span>Panel Data</span>
                 </button>
             </div>
         </main>
@@ -235,7 +250,7 @@
                 <div class="modal-header kontak-modal-header">
                     <div>
                         <h5 class="modal-title fw-bold" id="modalKontakLabel">Kontak, Masukan &amp; Usulan Data</h5>
-                        <p class="mb-0 small text-light-emphasis">Kirim pesan, koreksi atribut jalan/fasilitas, atau usulan pembaruan data ke Kelurahan &amp; LPMK Muja Muju.</p>
+                        <p class="mb-0 small text-white-50">Sampaikan aspirasi, laporan kondisi lapangan, atau usulan pembaruan data kepada Tuwanggana Muja Muju.</p>
                     </div>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
                 </div>
@@ -254,17 +269,17 @@
                                 <div class="invalid-feedback">Mohon isi alamat email yang valid.</div>
                             </div>
                             <div class="col-md-6">
-                                <label for="kontak-topik" class="form-label fw-semibold">Jenis Masukan / Data</label>
+                                <label for="kontak-topik" class="form-label fw-semibold">Bidang / Jenis Masukan</label>
                                 <select class="form-select form-select-lg" id="kontak-topik">
-                                    <option value="Pertanyaan / Kontak Umum">Pertanyaan / Kontak Umum</option>
-                                    <option value="Pembaruan Kondisi / Tahun Perbaikan Jalan">Pembaruan Kondisi / Tahun Perbaikan Jalan</option>
-                                    <option value="Usulan Titik Fasilitas / SAH / CCTV">Usulan Titik Fasilitas / SAH / CCTV</option>
-                                    <option value="Koreksi Nama / Batas / Atribut">Koreksi Nama / Batas / Atribut</option>
+                                    <option value="Pembangunan (Jalan / SAH / SPAH / PJU / CCTV / Fasum)">Pembangunan (Jalan / SAH / SPAH / PJU / CCTV / Fasum)</option>
+                                    <option value="Sosial & Budaya (Kelompok Budaya / Warga)">Sosial &amp; Budaya (Kelompok Budaya / Warga)</option>
+                                    <option value="Pemberdayaan (Bank Sampah / Gapoktan / PAUD & Posyandu)">Pemberdayaan (Bank Sampah / Gapoktan / PAUD &amp; Posyandu)</option>
+                                    <option value="Koreksi Data / Batas Wilayah">Koreksi Data / Batas Wilayah</option>
                                 </select>
                             </div>
                             <div class="col-md-6">
-                                <label for="kontak-lokasi" class="form-label fw-semibold">Nama Jalan / RW / Lokasi (Opsional)</label>
-                                <input type="text" class="form-control form-control-lg" id="kontak-lokasi" placeholder="Contoh: Jl. Muja Muju / RW 04">
+                                <label for="kontak-lokasi" class="form-label fw-semibold">Lokasi / RW / Nama Jalan (Opsional)</label>
+                                <input type="text" class="form-control form-control-lg" id="kontak-lokasi" placeholder="Contoh: RW 08 / Jl. Sidobali">
                             </div>
                             <div class="col-12">
                                 <label for="kontak-pesan" class="form-label fw-semibold">Pesan / Detail Masukan <span class="text-danger">*</span></label>
@@ -294,10 +309,7 @@
                     <hr class="my-4">
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 small text-muted">
                         <span>Tersimpan di perangkat ini: <strong id="jumlah-masukan-tersimpan">0</strong> catatan masukan.</span>
-                        <div class="d-flex gap-3">
-                            <a href="https://mujamujukel.jogjakota.go.id/" target="_blank" rel="noopener noreferrer" class="link-success fw-semibold">mujamujukel.jogjakota.go.id</a>
-                            <a href="https://www.instagram.com/kelurahan_mujamuju/" target="_blank" rel="noopener noreferrer" class="link-success fw-semibold">Instagram @kelurahan_mujamuju</a>
-                        </div>
+                        <span>&copy; 2026 &ndash; Kelurahan Muja Muju &amp; LPMK Muja Muju &bull; Kota Yogyakarta</span>
                     </div>
                 </div>
             </div>
