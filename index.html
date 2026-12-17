@@ -16,61 +16,51 @@
           integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
           crossorigin="">
     <!-- Custom CSS -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&display=swap">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="webgis-app">
     <header class="site-header">
         <div class="header-inner">
-            <div class="brand-group">
-                <div class="logo-pair" aria-label="Logo Kelurahan Muja Muju dan Tuwanggana Muja Muju">
-                    <div class="logo-slot" title="Kelurahan Muja Muju">
-                        <img src="img/logo-kelurahan.png"
-                             alt="Logo Kelurahan Muja Muju"
-                             class="brand-logo"
-                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <span class="logo-fallback" style="display:none;">KEL</span>
-                    </div>
-                    <div class="logo-slot" title="Tuwanggana Kelurahan Muja Muju">
-                        <img src="img/logo-lpmk.png"
-                             alt="Logo Tuwanggana Muja Muju"
-                             class="brand-logo"
-                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <span class="logo-fallback" style="display:none;">TWM</span>
-                    </div>
+            <div class="brand">
+                <h1>Sistem Informasi Terintegrasi Kelurahan Muja Muju</h1>
+                <p class="subtitle">Merancang pembangunan yang berkelanjutan</p>
+            </div>
+            <div class="logo-pair" aria-label="Logo Kelurahan Muja Muju dan Tuwanggana Muja Muju">
+                <div class="logo-slot" title="Kelurahan Muja Muju">
+                    <img src="img/logo-kelurahan-1.png"
+                         alt="Logo Kelurahan Muja Muju"
+                         class="brand-logo"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <span class="logo-fallback" style="display:none;">KEL</span>
+                    <img src="img/logo-kelurahan-2.png"
+                         alt="Logo Kelurahan Muja Muju"
+                         class="brand-logo"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <span class="logo-fallback" style="display:none;">KEL</span>
                 </div>
-                <div class="brand">
-                    <span class="eyebrow">Tuwanggana Kelurahan Muja Muju</span>
-                    <h1>Sistem Informasi Terintegrasi Kelurahan Muja Muju</h1>
-                    <p class="subtitle">Pembangunan &bull; Sosial &amp; Budaya &bull; Pemberdayaan</p>
+                <div class="logo-slot" title="Tuwanggana Kelurahan Muja Muju">
+                    <img src="img/logo-lpmk.png"
+                         alt="Logo Tuwanggana Muja Muju"
+                         class="brand-logo"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <span class="logo-fallback" style="display:none;">TWM</span>
                 </div>
             </div>
-
+        </div>
+        <div class="header-bar">
+            <nav class="tema-bar" aria-label="Pilih tema">
+                <button type="button" data-tema="bangun" aria-pressed="true">Pembangunan</button>
+                <button type="button" data-tema="pemberdayaan" aria-pressed="false">Pemberdayaan Masyarakat</button>
+            </nav>
             <div class="header-actions">
-                <a href="https://mujamujukel.jogjakota.go.id/"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="header-link-btn">
-                    Website Kelurahan
-                </a>
-                <a href="https://www.instagram.com/kelurahan_mujamuju/"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="header-link-btn">
-                    Instagram
-                </a>
-                <button type="button"
-                        id="open-kontak-btn"
-                        class="header-link-btn header-cta-btn">
-                    Kontak &amp; Masukan
-                </button>
-                <button type="button"
-                        id="toggle-panel-btn"
-                        class="toggle-panel-btn"
-                        aria-expanded="true"
-                        aria-controls="panel-atribut">
+                <a href="https://mujamujukel.jogjakota.go.id/" target="_blank" rel="noopener noreferrer" class="header-link-btn">Website Kelurahan</a>
+                <a href="https://www.instagram.com/kelurahan_mujamuju/" target="_blank" rel="noopener noreferrer" class="header-link-btn">Instagram</a>
+                <button type="button" id="toggle-panel-btn" class="toggle-panel-btn" aria-expanded="true" aria-controls="panel-atribut">
                     <span class="toggle-icon" aria-hidden="true">&#9776;</span>
                     <span id="toggle-panel-label">Sembunyikan Panel</span>
                 </button>
+                <button type="button" id="open-kontak-btn" class="header-link-btn header-cta-btn">Kontak &amp; Masukan</button>
             </div>
         </div>
     </header>
@@ -79,8 +69,8 @@
         <aside id="panel-atribut" class="side-panel" aria-label="Panel pencarian dan data terintegrasi">
             <div class="side-panel-header">
                 <div>
-                    <h2>Daftar &amp; Atribut Data Wilayah</h2>
-                    <p class="panel-hint">Ketik nama jalan, fasilitas, kelompok warga, atau pilih kategori lalu klik baris untuk melihat di peta.</p>
+                    <h2>Jelajahi Kelurahan</h2>
+                    <p class="panel-hint">Pilih tema, lalu ketuk kartu untuk melihat lokasinya.</p>
                 </div>
                 <button type="button"
                         id="tutup-panel-btn"
@@ -89,24 +79,31 @@
                         title="Sembunyikan panel">&times;</button>
             </div>
 
+            <section id="ringkasan" aria-live="polite"></section>
+            <section id="panel-analisis" class="analisis-box" aria-label="Ringkasan analisis data">
+                <div class="analisis-header">
+                    <strong>Analisis Data Aktif</strong>
+                    <button type="button" id="zoom-hasil-btn" class="analisis-mini-btn">Zoom ke Hasil</button>
+                </div>
+                <div id="isi-analisis" class="analisis-grid">Memuat statistik…</div>
+            </section>
+
             <div class="kategori-bar">
                 <label for="filter-kategori-data" class="filter-label">Jenis Data / Layer</label>
                 <select id="filter-kategori-data" class="filter-select filter-select-lg">
-                    <option value="">Semua Data Terintegrasi</option>
-                    <optgroup label="Infrastruktur &amp; Wilayah">
+                    <option value="">Semua Data Tema Aktif</option>
+                    <optgroup label="Infrastruktur">
                         <option value="Jalan">Jaringan Jalan</option>
-                        <option value="SAH">Saluran Air Hujan (SAH)</option>
-                        <option value="SPAH">SPAH</option>
+                        <option value="SAH">Saluran air hujan (SAH)</option>
+                        <option value="SPAH">Resapan air hujan (SPAH)</option>
                         <option value="Fasilitas Umum">Fasilitas Umum</option>
-                        <option value="CCTV">CCTV</option>
-                        <option value="PJU">PJU</option>
-                        <option value="Batas RW">Batas RW</option>
-                        <option value="Batas Kampung">Batas Kampung</option>
+                        <option value="CCTV">Kamera pengawas (CCTV)</option>
+                        <option value="PJU">Lampu jalan (PJU)</option>
                     </optgroup>
-                    <optgroup label="Kelompok Masyarakat">
+                    <optgroup label="Pemberdayaan Masyarakat">
                         <option value="Kelompok Budaya">Kelompok Budaya</option>
                         <option value="Bank Sampah">Bank Sampah</option>
-                        <option value="Gapoktan">Gapoktan</option>
+                        <option value="Gapoktan">Kelompok tani (Gapoktan)</option>
                         <option value="PAUD & Posyandu">PAUD &amp; Posyandu</option>
                     </optgroup>
                 </select>
@@ -122,7 +119,6 @@
                 <button type="button" id="reset-cari-jalan" class="map-search-reset">Reset</button>
             </div>
 
-            <!-- Defaultnya ditutup (tanpa atribut open) -->
             <details class="panel-filter">
                 <summary>Filter &amp; Pewarnaan Peta Jalan <span id="filter-aktif-badge" class="filter-badge" hidden>Aktif</span></summary>
                 <div class="filter-grid">
@@ -197,6 +193,8 @@
             <p id="status-data" class="meta-dataset info">Memuat data wilayah…</p>
             <p id="info-tabel" class="meta-ringkas">Menyiapkan tabel...</p>
 
+            <button type="button" id="unduh-csv-btn" class="analisis-mini-btn">Unduh CSV data yang tampil</button>
+
             <div class="table-responsive">
                 <table>
                     <thead>
@@ -211,8 +209,14 @@
                 </table>
             </div>
 
+            <details id="panel-berkas" class="panel-berkas">
+                <summary id="judul-berkas">Status data</summary>
+                <p>"Pilih file" hanya untuk uji coba di browser ini. Agar permanen, simpan file di folder data.</p>
+                <ul id="daftar-berkas"></ul>
+            </details>
+
             <footer class="panel-footer">
-                <p>&copy; 2026 &ndash; Kelurahan Muja Muju &amp; LPMK Muja Muju &bull; Kota Yogyakarta</p>
+                <p>&copy; 2026 &ndash; Kelurahan Muja Muju &amp; Tuwanggana Muja Muju &bull; Kota Yogyakarta</p>
             </footer>
         </aside>
 
@@ -233,8 +237,24 @@
                         aria-controls="panel-atribut"
                         title="Buka panel data dan tabel">
                     <span>&#9776;</span>
-                    <span>Panel Data</span>
+                    <span>Daftar &amp; info</span>
                 </button>
+
+                <button type="button" id="lokasi-saya-btn" class="floating-pill-btn">Lokasi saya</button>
+
+                <div class="radius-control-group" role="group" aria-label="Analisis radius kedekatan">
+                    <button type="button" id="toggle-radius-btn" class="floating-pill-btn" aria-pressed="false">
+                        <span>Radius</span>
+                    </button>
+                    <select id="radius-jarak-select" class="radius-select" title="Pilih radius analisis" aria-label="Pilih radius analisis">
+                        <option value="250">250 m</option>
+                        <option value="500" selected>500 m</option>
+                        <option value="1000">1.000 m</option>
+                    </select>
+                    <button type="button" id="clear-radius-btn" class="floating-pill-btn radius-clear-btn" hidden title="Hapus analisis radius">
+                        &times;
+                    </button>
+                </div>
             </div>
         </main>
     </div>
@@ -264,16 +284,15 @@
                                 <div class="invalid-feedback">Mohon isi nama lengkap Anda.</div>
                             </div>
                             <div class="col-md-6">
-                                <label for="kontak-email" class="form-label fw-semibold">Email <span class="text-danger">*</span></label>
-                                <input type="email" class="form-control form-control-lg" id="kontak-email" placeholder="contoh@email.com" required>
+                                <label for="kontak-email" class="form-label fw-semibold">Email (boleh kosong)</label>
+                                <input type="email" class="form-control form-control-lg" id="kontak-email" placeholder="contoh@email.com">
                                 <div class="invalid-feedback">Mohon isi alamat email yang valid.</div>
                             </div>
                             <div class="col-md-6">
                                 <label for="kontak-topik" class="form-label fw-semibold">Bidang / Jenis Masukan</label>
                                 <select class="form-select form-select-lg" id="kontak-topik">
                                     <option value="Pembangunan (Jalan / SAH / SPAH / PJU / CCTV / Fasum)">Pembangunan (Jalan / SAH / SPAH / PJU / CCTV / Fasum)</option>
-                                    <option value="Sosial & Budaya (Kelompok Budaya / Warga)">Sosial &amp; Budaya (Kelompok Budaya / Warga)</option>
-                                    <option value="Pemberdayaan (Bank Sampah / Gapoktan / PAUD & Posyandu)">Pemberdayaan (Bank Sampah / Gapoktan / PAUD &amp; Posyandu)</option>
+                                    <option value="Pemberdayaan Masyarakat (Kelompok Budaya / Bank Sampah / Gapoktan / PAUD & Posyandu)">Pemberdayaan Masyarakat (Kelompok Budaya / Bank Sampah / Gapoktan / PAUD &amp; Posyandu)</option>
                                     <option value="Koreksi Data / Batas Wilayah">Koreksi Data / Batas Wilayah</option>
                                 </select>
                             </div>
@@ -291,25 +310,19 @@
                         <div id="kontak-feedback" class="alert alert-success mt-3 mb-0 d-none" role="status"></div>
 
                         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-4">
+                            <div class="d-flex flex-wrap gap-2"></div>
                             <div class="d-flex flex-wrap gap-2">
-                                <button type="button" id="unduh-masukan-btn" class="btn btn-outline-success">
-                                    Unduh Rekap (.json)
-                                </button>
-                                <a id="kirim-email-link" href="#" class="btn btn-outline-secondary">
-                                    Buka di Aplikasi Email
-                                </a>
-                            </div>
-                            <div class="d-flex gap-2">
                                 <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Tutup</button>
-                                <button type="submit" class="btn btn-success btn-lg px-4">Kirim Masukan</button>
+                                <button type="submit" class="btn btn-dark px-4">Kirim lewat WhatsApp</button>
+                                <button type="button" id="kirim-email-btn" class="btn btn-outline-dark px-4">Kirim lewat Email</button>
                             </div>
                         </div>
                     </form>
 
+                    <p class="small text-muted mt-3 mb-0">WhatsApp: +62 857-1319-9316. Email: kevinduta93@gmail.com</p>
                     <hr class="my-4">
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 small text-muted">
-                        <span>Tersimpan di perangkat ini: <strong id="jumlah-masukan-tersimpan">0</strong> catatan masukan.</span>
-                        <span>&copy; 2026 &ndash; Kelurahan Muja Muju &amp; LPMK Muja Muju &bull; Kota Yogyakarta</span>
+                        <span>&copy; 2026 &ndash; Kelurahan Muja Muju &amp; Tuwanggana Muja Muju &bull; Kota Yogyakarta</span>
                     </div>
                 </div>
             </div>

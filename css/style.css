@@ -9,161 +9,38 @@ body {
 }
 
 body.webgis-app {
+    --tema: #33383d;
     display: flex;
     flex-direction: column;
-    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-family: "Public Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
     font-size: 15.5px;
-    background-color: #eef5f0;
-    color: #13261b;
+    background-color: #f4f4f2;
+    color: #222629;
     line-height: 1.55;
     overflow: hidden;
 }
 
-/* --- HEADER MODERN GLASS-EMERALD --- */
-.site-header {
-    flex-shrink: 0;
-    background:
-        radial-gradient(circle at 12% 20%, rgba(74, 222, 128, 0.22), transparent 42%),
-        radial-gradient(circle at 88% 80%, rgba(20, 184, 166, 0.18), transparent 45%),
-        linear-gradient(120deg, #0f3d22 0%, #14532d 52%, #166534 100%);
-    color: #ffffff;
-    padding: 11px 20px;
-    border-bottom: 1px solid rgba(187, 247, 208, 0.22);
-    box-shadow: 0 8px 24px rgba(15, 61, 34, 0.22);
-    z-index: 500;
-}
-
-.header-inner {
-    max-width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 14px;
-}
-
-.brand-group {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    min-width: 0;
-}
-
-.logo-pair {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
-}
-
-.logo-slot {
-    width: 48px;
-    height: 48px;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.96);
-    border: 1px solid rgba(255, 255, 255, 0.7);
-    padding: 4px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
-}
-
-.brand-logo {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-.logo-fallback {
-    width: 100%;
-    height: 100%;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.72rem;
-    font-weight: 800;
-    color: #14532d;
-    letter-spacing: 0.04em;
-}
-
-.eyebrow {
-    display: inline-block;
-    font-size: 0.76rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: #86efac;
-    margin-bottom: 2px;
-    font-weight: 700;
-}
-
-.brand h1 {
-    margin: 0;
-    font-size: 1.24rem;
-    line-height: 1.22;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-}
-
-.subtitle {
-    margin: 3px 0 0;
-    font-size: 0.9rem;
-    font-weight: 500;
-    color: #dcfce7;
-}
-
-.header-actions {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.header-link-btn,
-.toggle-panel-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    min-height: 40px;
-    padding: 8px 14px;
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    border-radius: 10px;
-    background-color: rgba(255, 255, 255, 0.12);
-    backdrop-filter: blur(6px);
-    color: #ffffff;
-    font-size: 0.9rem;
-    font-weight: 600;
-    text-decoration: none;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: all 0.18s ease;
-}
-
-.header-link-btn:hover,
-.header-link-btn:focus-visible,
-.toggle-panel-btn:hover,
-.toggle-panel-btn:focus-visible {
-    background-color: rgba(255, 255, 255, 0.24);
-    border-color: rgba(255, 255, 255, 0.55);
-    color: #ffffff;
-    transform: translateY(-1px);
-    outline: 2px solid #bbf7d0;
-    outline-offset: 2px;
-}
-
-.header-cta-btn {
-    background-color: #ffffff;
-    color: #14532d;
-    border-color: #ffffff;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
-}
-
-.header-cta-btn:hover,
-.header-cta-btn:focus-visible {
-    background-color: #dcfce7;
-    border-color: #dcfce7;
-    color: #0f3d22;
-}
+/* --- HEADER NETRAL (batu & grafit) --- */
+.site-header { flex-shrink: 0; background: #f4f4f2; color: #222629; border-bottom: 1px solid #c9cac6; z-index: 500; }
+.header-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 20px; }
+.brand { min-width: 0; }
+.brand h1 { margin: 0; font-size: 1.45rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.015em; }
+.subtitle { margin: 2px 0 0; font-size: 0.9rem; color: #5a5f63; }
+.logo-pair { display: flex; align-items: center; flex-shrink: 0; }
+.logo-slot { width: 52px; height: 48px; padding: 2px 6px; display: flex; align-items: center; justify-content: center; }
+.logo-slot + .logo-slot { border-left: 1px solid #c9cac6; }
+.brand-logo { width: 100%; height: 100%; object-fit: contain; }
+.logo-fallback { width: 100%; height: 100%; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800; color: #33383d; }
+.header-bar { display: flex; justify-content: space-between; align-items: stretch; gap: 16px; padding: 0 20px; background: #fff; border-top: 1px solid #dededb; }
+.tema-bar { display: flex; gap: 24px; }
+.tema-bar button { min-height: 48px; padding: 0 2px; border: 0; border-bottom: 3px solid transparent; background: none; color: #5a5f63; font-family: inherit; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+.tema-bar button[aria-pressed="true"] { color: #222629; border-bottom-color: #222629; }
+.header-actions { display: flex; align-items: center; gap: 4px; }
+.header-link-btn, .toggle-panel-btn { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 6px 12px; border: 1px solid transparent; border-radius: 6px; background: none; color: #33383d; font: inherit; font-size: 0.88rem; font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.header-link-btn:hover, .toggle-panel-btn:hover { background: #ececea; color: #222629; }
+.header-cta-btn, .header-cta-btn:hover { background: #33383d; color: #fff; }
+.header-cta-btn:hover { background: #17191b; }
+.header-actions :focus-visible, .tema-bar button:focus-visible { outline: 2px solid #222629; outline-offset: 2px; }
 
 /* --- AREA KERJA PETA + PANEL SAMPING KIRI --- */
 .workspace {
@@ -181,7 +58,7 @@ body.webgis-app {
     flex-shrink: 0;
     background-color: #ffffff;
     border-right: 1px solid #cbd5e1;
-    box-shadow: 6px 0 24px rgba(15, 61, 34, 0.08);
+    box-shadow: 6px 0 24px rgba(34, 38, 41, 0.08);
     display: flex;
     flex-direction: column;
     padding: 16px;
@@ -205,7 +82,7 @@ body.webgis-app {
     margin: 0;
     font-size: 1.18rem;
     font-weight: 700;
-    color: #14532d;
+    color: #33383d;
 }
 
 .panel-hint {
@@ -220,7 +97,7 @@ body.webgis-app {
     border: 1px solid #cbd5e1;
     border-radius: 10px;
     background-color: #f8fafc;
-    color: #14532d;
+    color: #33383d;
     font-size: 1.4rem;
     font-weight: 700;
     line-height: 1;
@@ -230,9 +107,98 @@ body.webgis-app {
 
 .icon-close-btn:hover,
 .icon-close-btn:focus-visible {
-    background-color: #dcfce7;
-    outline: 2px solid #15803d;
+    background-color: #e6e6e3;
+    outline: 2px solid #4a5055;
     outline-offset: 1px;
+}
+
+/* --- RINGKASAN & ANALISIS --- */
+#ringkasan h3 {
+    font-size: 1.15rem;
+    color: var(--tema);
+    margin: 0 0 8px;
+}
+
+.angka {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.angka button {
+    border: 2px solid #d8dee4;
+    border-radius: 10px;
+    background: #fff;
+    color: #17212b;
+    text-align: left;
+    padding: 8px;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.angka button[aria-pressed="true"] {
+    border-color: var(--tema);
+    background-color: #f4f4f2;
+}
+
+.angka b {
+    display: block;
+    font-size: 1.45rem;
+    color: var(--tema);
+}
+
+.analisis-box {
+    margin-bottom: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+}
+
+.analisis-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    color: #33383d;
+}
+
+.analisis-mini-btn {
+    border: 1px solid #94a3b8;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #222629;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 4px 9px;
+    cursor: pointer;
+}
+
+.analisis-mini-btn:hover,
+.analisis-mini-btn:focus-visible {
+    background-color: #e6e6e3;
+}
+
+.analisis-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 0.84rem;
+}
+
+.analisis-chip {
+    background: #ffffff;
+    border: 1px solid #d8dee4;
+    border-radius: 7px;
+    padding: 4px 8px;
+    color: #334155;
+}
+
+.analisis-chip strong {
+    color: #222629;
 }
 
 .kategori-bar {
@@ -242,8 +208,8 @@ body.webgis-app {
     margin-bottom: 10px;
     padding: 10px 12px;
     border-radius: 10px;
-    background-color: #f0fdf4;
-    border: 1px solid #bbf7d0;
+    background-color: #f4f4f2;
+    border: 1px solid #d6d7d3;
 }
 
 .filter-select-lg {
@@ -265,13 +231,14 @@ body.webgis-app {
     background-color: #e2e8f0;
 }
 
-/* --- FLOATING PILLS DI ATAS PETA --- */
+/* --- FLOATING PILLS & RADIUS CONTROL --- */
 .map-floating-controls {
     position: absolute;
     top: 12px;
     left: 60px;
     display: flex;
-    align-items: flex-start;
+    flex-wrap: wrap;
+    align-items: center;
     gap: 8px;
     z-index: 650;
     pointer-events: none;
@@ -281,20 +248,26 @@ body.webgis-app {
     pointer-events: auto;
 }
 
+.radius-control-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
 .floating-pill-btn {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    min-height: 40px;
-    padding: 8px 15px;
-    border: 1px solid #86efac;
+    min-height: 38px;
+    padding: 7px 14px;
+    border: 1px solid #b9bbb6;
     border-radius: 999px;
     background-color: rgba(255, 255, 255, 0.98);
-    color: #14532d;
-    font-size: 0.94rem;
+    color: #33383d;
+    font-size: 0.9rem;
     font-weight: 700;
     font-family: inherit;
-    box-shadow: 0 3px 12px rgba(20, 83, 45, 0.18);
+    box-shadow: 0 3px 12px rgba(34, 38, 41, 0.16);
     cursor: pointer;
     white-space: nowrap;
 }
@@ -303,17 +276,47 @@ body.webgis-app {
     display: none;
 }
 
+.floating-pill-btn[aria-pressed="true"] {
+    background-color: #222629;
+    color: #ffffff;
+    border-color: #222629;
+}
+
 .floating-pill-btn:hover,
 .floating-pill-btn:focus-visible {
-    background-color: #dcfce7;
-    outline: 2px solid #15803d;
+    background-color: #e6e6e3;
+    color: #222629;
+    outline: 2px solid #4a5055;
     outline-offset: 1px;
+}
+
+.floating-pill-btn[aria-pressed="true"]:hover {
+    background-color: #111315;
+    color: #ffffff;
+}
+
+.radius-select {
+    min-height: 38px;
+    padding: 4px 10px;
+    border: 1px solid #b9bbb6;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.98);
+    color: #222629;
+    font-size: 0.86rem;
+    font-weight: 700;
+    font-family: inherit;
+    box-shadow: 0 3px 10px rgba(34, 38, 41, 0.12);
+}
+
+.radius-clear-btn {
+    min-width: 34px;
+    padding: 4px 10px;
 }
 
 .filter-badge {
     padding: 2px 8px;
     border-radius: 999px;
-    background-color: #15803d;
+    background-color: #4a5055;
     color: #ffffff;
     font-size: 0.76rem;
     font-weight: 700;
@@ -332,7 +335,7 @@ body.webgis-app {
     cursor: pointer;
     font-size: 0.96rem;
     font-weight: 700;
-    color: #14532d;
+    color: #33383d;
     list-style: revert;
 }
 
@@ -346,7 +349,7 @@ body.webgis-app {
 .popover-reset-btn {
     border: none;
     background: transparent;
-    color: #15803d;
+    color: #4a5055;
     font-size: 0.9rem;
     font-weight: 700;
     font-family: inherit;
@@ -369,7 +372,7 @@ body.webgis-app {
 .filter-label {
     font-size: 0.86rem;
     font-weight: 700;
-    color: #14532d;
+    color: #33383d;
 }
 
 .filter-select {
@@ -379,58 +382,76 @@ body.webgis-app {
     border: 1px solid #94a3b8;
     border-radius: 8px;
     background-color: #ffffff;
-    color: #13261b;
+    color: #222629;
     font-size: 0.94rem;
     font-family: inherit;
 }
 
 .filter-select:focus-visible {
-    outline: 2px solid #15803d;
+    outline: 2px solid #4a5055;
     outline-offset: 1px;
-    border-color: #15803d;
+    border-color: #4a5055;
 }
 
-/* --- TABEL TANPA PAGINASI --- */
-.table-responsive {
-    flex: 1;
-    min-height: 210px;
+/* --- KARTU DAFTAR FITUR --- */
+.side-panel .table-responsive {
+    flex: none;
+    min-height: 0;
     width: 100%;
-    overflow: auto;
-    border: 1px solid #cbd5e1;
+    overflow: visible;
+    border: 0;
+}
+
+.side-panel table,
+.side-panel tbody {
+    display: block;
+    width: 100%;
+}
+
+.side-panel thead {
+    display: none;
+}
+
+.side-panel tbody tr {
+    display: grid;
+    grid-template-columns: 1fr 72px;
+    gap: 2px 10px;
+    padding: 12px;
+    margin-bottom: 8px;
+    border: 1px solid #d8dee4;
+    border-left: 6px solid var(--tema);
     border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
 }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.94rem;
+.side-panel tbody tr:hover {
+    background-color: #f8fafc;
 }
 
-th, td {
-    padding: 10px 12px;
-    border-bottom: 1px solid #e2e8f0;
-    text-align: left;
-    vertical-align: middle;
-}
-
-th {
-    position: sticky;
-    top: 0;
-    background-color: #dcfce7;
-    color: #14532d;
+.side-panel tbody tr.aktif-baris {
+    background-color: #e6e6e3;
     font-weight: 700;
-    z-index: 1;
-    white-space: nowrap;
 }
 
-td.col-nowrap {
-    white-space: nowrap;
-}
-
-td.col-ket {
+.side-panel tbody td {
+    grid-column: 1;
+    padding: 0;
+    border: 0;
     white-space: normal;
-    min-width: 150px;
-    line-height: 1.4;
+    background: transparent;
+}
+
+.side-panel tbody td:nth-child(4) {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+}
+
+.side-panel td img {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 8px;
 }
 
 .badge-kat {
@@ -439,19 +460,9 @@ td.col-ket {
     border-radius: 6px;
     font-size: 0.8rem;
     font-weight: 700;
-    background-color: #ecfdf5;
-    color: #14532d;
-    border: 1px solid #a7f3d0;
-}
-
-tbody tr:hover {
-    background-color: #f0fdf4;
-}
-
-tbody tr.aktif-baris {
-    background-color: #bbf7d0;
-    color: #14532d;
-    font-weight: 700;
+    background-color: #f1f1ef;
+    color: #33383d;
+    border: 1px solid #cfd0cc;
 }
 
 /* --- STATUS & TOOLBAR --- */
@@ -486,7 +497,7 @@ tbody tr.aktif-baris {
 }
 
 .meta-dataset.sukses {
-    color: #14532d;
+    color: #33383d;
     font-weight: 600;
 }
 
@@ -495,7 +506,6 @@ tbody tr.aktif-baris {
     color: #475569;
 }
 
-/* Popup Fitur & Foto */
 .popup-fitur {
     line-height: 1.5;
     font-size: 0.92rem;
@@ -503,7 +513,7 @@ tbody tr.aktif-baris {
 
 .popup-judul {
     font-size: 1rem;
-    color: #14532d;
+    color: #33383d;
     display: block;
     margin-bottom: 4px;
 }
@@ -512,8 +522,8 @@ tbody tr.aktif-baris {
     display: inline-block;
     font-size: 0.78rem;
     font-weight: 700;
-    color: #14532d;
-    background-color: #dcfce7;
+    color: #33383d;
+    background-color: #e6e6e3;
     padding: 2px 8px;
     border-radius: 5px;
     margin-bottom: 6px;
@@ -557,13 +567,13 @@ tbody tr.aktif-baris {
     border-radius: 8px;
     font-size: 0.96rem;
     font-family: inherit;
-    color: #13261b;
+    color: #222629;
 }
 
 .map-search-input:focus-visible {
-    outline: 2px solid #15803d;
+    outline: 2px solid #4a5055;
     outline-offset: 1px;
-    border-color: #15803d;
+    border-color: #4a5055;
 }
 
 .map-search-reset {
@@ -572,16 +582,15 @@ tbody tr.aktif-baris {
     border: 1px solid #94a3b8;
     border-radius: 8px;
     background-color: #f8fafc;
-    color: #14532d;
+    color: #33383d;
     font-size: 0.92rem;
     font-weight: 700;
     cursor: pointer;
-    transition: background-color 0.2s ease;
 }
 
 .map-search-reset:hover:not(:disabled),
 .map-search-reset:focus-visible:not(:disabled) {
-    background-color: #dcfce7;
+    background-color: #e6e6e3;
 }
 
 .panel-footer {
@@ -605,25 +614,25 @@ tbody tr.aktif-baris {
     height: 36px;
     font-size: 1.2rem;
     font-weight: 700;
-    color: #14532d;
+    color: #33383d;
     background-color: #ffffff;
     text-decoration: none;
 }
 
 .reset-view-btn:hover,
 .reset-view-btn:focus-visible {
-    background-color: #dcfce7;
-    color: #14532d;
+    background-color: #e6e6e3;
+    color: #33383d;
 }
 
 .koordinat-peta {
     background-color: rgba(255, 255, 255, 0.96);
     padding: 6px 10px;
     border-radius: 6px;
-    box-shadow: 0 2px 6px rgba(20, 83, 45, 0.16);
+    box-shadow: 0 2px 6px rgba(34, 38, 41, 0.16);
     font-family: Consolas, monospace;
     font-size: 0.84rem;
-    color: #14532d;
+    color: #33383d;
     margin-bottom: 4px;
 }
 
@@ -631,10 +640,10 @@ tbody tr.aktif-baris {
     background-color: rgba(255, 255, 255, 0.97);
     padding: 11px 13px;
     border-radius: 10px;
-    box-shadow: 0 3px 12px rgba(20, 83, 45, 0.18);
+    box-shadow: 0 3px 12px rgba(34, 38, 41, 0.18);
     font-size: 0.9rem;
     line-height: 1.42;
-    color: #13261b;
+    color: #222629;
     min-width: 215px;
     max-height: 320px;
     overflow-y: auto;
@@ -644,7 +653,7 @@ tbody tr.aktif-baris {
     margin: 0 0 8px;
     font-size: 0.98rem;
     font-weight: 700;
-    color: #14532d;
+    color: #33383d;
 }
 
 .legenda-kelompok {
@@ -655,7 +664,7 @@ tbody tr.aktif-baris {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: #15803d;
+    color: #4a5055;
     margin-bottom: 5px;
 }
 
@@ -676,69 +685,15 @@ tbody tr.aktif-baris {
     margin-bottom: 0;
 }
 
-.simbol-garis-jalan {
-    width: 18px;
-    height: 0;
-    border-top: 3.5px solid #e68b15;
-    flex-shrink: 0;
-}
+.simbol-garis-jalan { width: 18px; height: 0; border-top: 3.5px solid #e68b15; flex-shrink: 0; }
+.simbol-garis-sah { width: 18px; height: 0; border-top: 3px solid #06b6d4; flex-shrink: 0; }
+.simbol-area-kampung { width: 16px; height: 10px; border: 2px dashed #16a34a; background-color: rgba(22, 163, 74, 0.08); flex-shrink: 0; }
+.simbol-area-rw { width: 16px; height: 10px; border: 2px solid #2563eb; background-color: rgba(37, 99, 235, 0.08); flex-shrink: 0; }
+.simbol-titik { width: 12px; height: 12px; border-radius: 50%; border: 1px solid #0f172a; flex-shrink: 0; }
+.simbol-tematik { width: 18px; height: 4px; border-radius: 2px; flex-shrink: 0; }
 
-.simbol-garis-sah {
-    width: 18px;
-    height: 0;
-    border-top: 3px solid #06b6d4;
-    flex-shrink: 0;
-}
-
-.simbol-area-kampung {
-    width: 16px;
-    height: 10px;
-    border: 2px dashed #16a34a;
-    background-color: rgba(22, 163, 74, 0.08);
-    flex-shrink: 0;
-}
-
-.simbol-area-rw {
-    width: 16px;
-    height: 10px;
-    border: 2px solid #2563eb;
-    background-color: rgba(37, 99, 235, 0.08);
-    flex-shrink: 0;
-}
-
-.simbol-titik {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    border: 1px solid #0f172a;
-    flex-shrink: 0;
-}
-
-.legenda-subjudul {
-    margin: 8px 0 6px;
-    padding-top: 6px;
-    border-top: 1px solid #e2e8f0;
-    font-size: 0.84rem;
-    font-weight: 700;
-    color: #14532d;
-}
-
-.simbol-tematik {
-    width: 18px;
-    height: 4px;
-    border-radius: 2px;
-    flex-shrink: 0;
-}
-
-.kontak-modal-header {
-    background: linear-gradient(120deg, #0f3d22 0%, #15803d 100%);
-    color: #ffffff;
-}
-
-body.is-resizing {
-    cursor: col-resize;
-    user-select: none;
-}
+.kontak-modal-header { background: #33383d; color: #ffffff; }
+body.is-resizing { cursor: col-resize; user-select: none; }
 
 .panel-resizer {
     position: relative;
@@ -752,7 +707,7 @@ body.is-resizing {
 
 .panel-resizer:hover,
 body.is-resizing .panel-resizer {
-    background-color: rgba(21, 128, 61, 0.32);
+    background-color: rgba(74, 80, 85, 0.32);
 }
 
 .workspace.panel-collapsed .panel-resizer {
@@ -772,42 +727,73 @@ body.is-resizing .panel-resizer {
 }
 
 @media (max-width: 768px) {
-    .subtitle {
+    .subtitle,
+    .header-actions a,
+    .toggle-panel-btn {
         display: none;
     }
 
     .logo-slot {
-        width: 40px;
+        width: 42px;
         height: 40px;
     }
 
     .brand h1 {
-        font-size: 1.04rem;
+        font-size: 1.1rem;
+    }
+
+    .header-inner {
+        padding: 10px 12px;
+        gap: 8px;
+    }
+
+    .header-bar {
+        flex-direction: column;
+        gap: 0;
+        padding: 0 12px;
+    }
+
+    .tema-bar {
+        justify-content: flex-start;
+        gap: 20px;
+    }
+
+    .tema-bar button {
+        font-size: 0.88rem;
+    }
+
+    .header-actions {
+        justify-content: flex-end;
+        padding: 6px 0;
     }
 
     .map-floating-controls {
         left: 12px;
-        top: 64px;
+        top: 12px;
     }
 
-    .side-panel {
+    .side-panel,
+    .workspace.panel-collapsed .side-panel {
+        display: flex;
         position: absolute;
-        top: 0;
+        top: auto;
         left: 0;
+        right: 0;
         bottom: 0;
-        width: 380px;
-        max-width: 92vw;
-        transform: translateX(0);
+        width: 100%;
+        max-width: 100%;
+        height: 52%;
+        padding: 16px;
+        border-right: 0;
+        border-radius: 18px 18px 0 0;
+        box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.2);
+        transform: translateY(0);
         transition: transform 0.28s ease;
+        z-index: 1100;
     }
 
     .workspace.panel-collapsed .side-panel {
-        display: flex;
-        width: 380px;
-        max-width: 92vw;
-        padding: 16px;
-        border-right-width: 1px;
-        transform: translateX(-100%);
+        transform: translateY(105%);
         pointer-events: none;
     }
 
@@ -815,3 +801,12 @@ body.is-resizing .panel-resizer {
         display: none;
     }
 }
+/* Status data & unduh */
+#unduh-csv-btn { align-self: flex-start; flex-shrink: 0; margin-bottom: 8px; }
+.panel-berkas { flex-shrink: 0; margin: 12px 0; font-size: 0.82rem; }
+.panel-berkas summary { cursor: pointer; font-weight: 700; }
+.panel-berkas ul { list-style: none; padding: 0; margin: 0; }
+.panel-berkas li { display: grid; gap: 2px; padding: 8px 0; border-top: 1px solid #ddd; overflow-wrap: anywhere; }
+.panel-berkas li.gagal span { color: #b91c1c; font-weight: 600; }
+.legenda-peta { max-height: 38vh; overflow-y: auto; }
+.legenda-peta summary { cursor: pointer; font-weight: 700; }
